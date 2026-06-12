@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Dr. Phan Thị Lan | Portfolio</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  :root{--navy:#0d2b4e;--blue:#1a5276;--accent:#2e86c1;--light:#eaf4fb;--gold:#d4a017;--white:#fff;--gray:#f4f6f9;--text:#2c3e50}
+  body{font-family:'Arial',sans-serif;font-size:17px;color:var(--text);background:var(--white)}
+  a{text-decoration:none;color:inherit}
+  nav{position:fixed;top:0;width:100%;background:var(--navy);z-index:100;padding:0 2rem;display:flex;align-items:center;justify-content:space-between;height:60px}
+  .nav-logo{color:var(--white);font-weight:700;font-size:1.1rem;letter-spacing:1px}
+  .nav-links{display:flex;gap:1.2rem;flex-wrap:wrap}
+  .nav-links a{color:#cde;font-size:.9rem;letter-spacing:.5px;transition:.2s}
+  .nav-links a:hover{color:var(--gold)}
+  .lang-btn{background:var(--accent);color:#fff;border:none;padding:4px 12px;border-radius:20px;cursor:pointer;font-size:.8rem}
+  #hero{background:linear-gradient(135deg,var(--navy) 60%,var(--blue));min-height:100vh;display:flex;align-items:center;justify-content:center;padding:80px 2rem 2rem;text-align:center}
+  .hero-inner{max-width:800px}
+  .avatar-wrap{width:160px;height:160px;border-radius:50%;border:4px solid var(--gold);overflow:hidden;margin:0 auto 1.5rem;box-shadow:0 8px 30px rgba(0,0,0,.4);background:linear-gradient(135deg,#1a5276,#2e86c1)}
+  .avatar-wrap img{width:100%;height:100%;object-fit:cover;object-position:top center}
+  .hero-name{color:#fff;font-size:2.4rem;font-weight:800;letter-spacing:1px}
+  .hero-name span{color:var(--gold)}
+  .hero-title{color:#acd;margin:.5rem 0 1rem;font-size:1.05rem}
+  .hero-tags{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center;margin-bottom:1.5rem}
+  .tag{background:rgba(255,255,255,.12);color:#def;padding:4px 14px;border-radius:20px;font-size:.8rem;border:1px solid rgba(255,255,255,.2)}
+  .hero-btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+  .btn{padding:10px 28px;border-radius:30px;font-size:.9rem;font-weight:600;cursor:pointer;border:none;transition:.2s}
+  .btn-primary{background:var(--gold);color:var(--navy)}
+  .btn-outline{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.5)}
+  .btn:hover{transform:translateY(-2px);opacity:.9}
+  section{padding:5rem 2rem}
+  section:nth-child(even){background:var(--gray)}
+  .section-inner{max-width:960px;margin:0 auto}
+  .sec-title{font-size:1.7rem;font-weight:800;color:var(--navy);margin-bottom:.3rem}
+  .sec-sub{font-size:.9rem;color:var(--accent);margin-bottom:2rem;font-style:italic}
+  .divider{width:50px;height:4px;background:var(--gold);border-radius:4px;margin:.5rem 0 2rem}
+  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:2rem}
+  @media(max-width:600px){.about-grid,.skills-wrap{grid-template-columns:1fr;flex-direction:column}}
+  .about-card{background:#fff;border-radius:12px;padding:1.5rem;box-shadow:0 2px 12px rgba(0,0,0,.07)}
+  .about-card h4{color:var(--accent);margin-bottom:.5rem;font-size:.95rem}
+  .about-card p{font-size:.9rem;line-height:1.7;color:#444}
+  .timeline{position:relative;padding-left:2rem}
+  .timeline::before{content:'';position:absolute;left:.6rem;top:0;bottom:0;width:2px;background:var(--accent);opacity:.3}
+  .tl-item{position:relative;margin-bottom:2rem}
+  .tl-dot{position:absolute;left:-1.6rem;top:.3rem;width:14px;height:14px;border-radius:50%;background:var(--accent);border:2px solid #fff;box-shadow:0 0 0 3px var(--accent)}
+  .tl-year{font-size:.78rem;color:var(--accent);font-weight:700;letter-spacing:1px}
+  .tl-title{font-weight:700;color:var(--navy);margin:.2rem 0}
+  .tl-place{font-size:.85rem;color:#666;font-style:italic}
+  .research-grid{display:grid;gap:1.2rem}
+  .res-card{background:#fff;border-left:4px solid var(--accent);border-radius:8px;padding:1.2rem 1.5rem;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+  .res-org{font-size:.78rem;color:var(--gold);font-weight:700;letter-spacing:.5px;text-transform:uppercase}
+  .res-title{font-weight:700;color:var(--navy);margin:.3rem 0 .2rem}
+  .res-desc{font-size:.92rem;color:#555;line-height:1.7}
+  .res-badge{display:inline-block;font-size:.78rem;background:var(--light);color:var(--accent);padding:2px 8px;border-radius:10px;margin-top:.5rem;margin-right:.3rem;border:1px solid #b8d9f0}
+
+  /* PUBLICATIONS */
+  .pub-filter{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.5rem}
+  .pf-btn{padding:5px 16px;border-radius:20px;border:1.5px solid var(--accent);background:transparent;color:var(--accent);cursor:pointer;font-size:.82rem;transition:.2s}
+  .pf-btn.active,.pf-btn:hover{background:var(--accent);color:#fff}
+  .pub-list{list-style:none}
+  .pub-list li{background:#fff;border-radius:8px;padding:1rem 1.2rem;margin-bottom:.8rem;border-left:3px solid var(--gold);box-shadow:0 1px 6px rgba(0,0,0,.06);font-size:.93rem;line-height:1.7}
+  .pub-list li.hidden{display:none}
+  .pub-type{font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--accent);margin-bottom:.3rem}
+  .pub-year{float:right;font-size:.75rem;color:#999;font-weight:600}
+
+  /* AWARDS */
+  .awards-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.2rem}
+  .award-card{background:#fff;border-radius:12px;padding:1.4rem;box-shadow:0 2px 12px rgba(0,0,0,.08);border-top:4px solid var(--gold);text-align:center}
+  .award-icon{font-size:2rem;margin-bottom:.5rem}
+  .award-title{font-weight:700;color:var(--navy);font-size:.95rem;margin-bottom:.3rem}
+  .award-body{font-size:.84rem;color:#555;line-height:1.5}
+  .award-year{font-size:.75rem;color:var(--gold);font-weight:700;margin-top:.5rem}
+
+  .skills-wrap{display:flex;flex-wrap:wrap;gap:2rem}
+  .skill-group{flex:1;min-width:200px}
+  .skill-group h4{color:var(--navy);margin-bottom:.8rem;font-size:.95rem}
+  .skill-tag{display:inline-block;background:var(--light);color:var(--accent);border:1px solid #b8d9f0;border-radius:20px;padding:4px 14px;font-size:.82rem;margin:3px}
+  #contact{background:var(--navy);color:#fff}
+  #contact .sec-title{color:#fff}
+  #contact .sec-sub{color:#acd}
+  .contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.5rem;margin-top:1.5rem}
+  .contact-item{background:rgba(255,255,255,.08);border-radius:12px;padding:1.2rem;text-align:center}
+  .contact-item .icon{font-size:1.8rem;margin-bottom:.5rem}
+  .contact-item p{font-size:.85rem;color:#cde}
+  .contact-item a{color:var(--gold);font-weight:600}
+  footer{background:#07182b;text-align:center;padding:1rem;color:#556;font-size:.78rem}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">Dr. Phan Thị Lan</div>
+  <div class="nav-links">
+    <a href="#about" data-en="About" data-vi="Giới thiệu">About</a>
+    <a href="#education" data-en="Education" data-vi="Học vấn">Education</a>
+    <a href="#research" data-en="Research" data-vi="Nghiên cứu">Research</a>
+    <a href="#projects" data-en="Projects" data-vi="Dự án">Projects</a>
+    <a href="#publications" data-en="Publications" data-vi="Công bố">Publications</a>
+    <a href="#awards" data-en="Awards" data-vi="Giải thưởng">Awards</a>
+    <a href="#contact" data-en="Contact" data-vi="Liên hệ">Contact</a>
+  </div>
+  <button class="lang-btn" onclick="toggleLang()">🌐 VI</button>
+</nav>
+
+<section id="hero">
+  <div class="hero-inner">
+    <div class="avatar-wrap"><img id="heroImg" src="" alt="Dr. Phan Thị Lan"/></div>
+    <div class="hero-name">Dr. Phan Thị <span>Lan</span></div>
+    <div class="hero-title" data-en="Researcher · Engineer · Educator | Hanoi, Vietnam" data-vi="Nhà nghiên cứu · Kỹ sư · Nhà giáo | Hà Nội, Việt Nam">Researcher · Engineer · Educator | Hanoi, Vietnam</div>
+    <div class="hero-tags">
+      <span class="tag">Nanoscience</span><span class="tag">Plasma Technology</span><span class="tag">Wearable Devices</span><span class="tag">Autonomous Robots</span><span class="tag">Materials Science</span>
+    </div>
+    <div class="hero-btns">
+      <a href="#contact"><button class="btn btn-primary" data-en="Get in Touch" data-vi="Liên hệ hợp tác">Get in Touch</button></a>
+      <a href="#publications"><button class="btn btn-outline" data-en="View Publications" data-vi="Xem công bố">View Publications</button></a>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="section-inner">
+    <div class="sec-title" data-en="About Me" data-vi="Giới thiệu bản thân">About Me</div>
+    <div class="divider"></div>
+    <div class="about-grid">
+      <div class="about-card">
+        <h4>🔬 <span data-en="Research Focus" data-vi="Hướng nghiên cứu">Research Focus</span></h4>
+        <p data-en="My research spans nanoscience, plasma-based nanofabrication, wearable sensing devices, and autonomous robotic systems. I integrate materials science with intelligent system design to create impactful, real-world solutions." data-vi="Nghiên cứu của tôi trải rộng trên các lĩnh vực khoa học nano, chế tạo nano bằng plasma, thiết bị cảm biến đeo được và hệ thống robot tự hành. Tôi kết hợp khoa học vật liệu với thiết kế hệ thống thông minh.">My research spans nanoscience, plasma-based nanofabrication, wearable sensing devices, and autonomous robotic systems.</p>
+      </div>
+      <div class="about-card">
+        <h4>🌏 <span data-en="Background" data-vi="Quá trình">Background</span></h4>
+        <p data-en="With dual PhDs from Dongguk University and KIST/UST (Korea), and over 15 years of research and teaching experience across Vietnam and Korea, I bring a strongly international and interdisciplinary perspective." data-vi="Với hai bằng Tiến sĩ từ Đại học Dongguk và KIST/UST (Hàn Quốc), cùng hơn 15 năm kinh nghiệm nghiên cứu và giảng dạy tại Việt Nam và Hàn Quốc, tôi mang đến góc nhìn quốc tế và liên ngành sâu rộng.">With dual PhDs from Dongguk University and KIST/UST (Korea), and over 15 years of research and teaching experience across Vietnam and Korea.</p>
+      </div>
+      <div class="about-card">
+        <h4>🤝 <span data-en="Collaboration" data-vi="Hợp tác">Collaboration</span></h4>
+        <p data-en="Actively seeking international research collaborations in materials science, nanofabrication, smart devices, and educational innovation. Open to joint projects, visiting roles, and co-authorship." data-vi="Đang tích cực tìm kiếm hợp tác nghiên cứu quốc tế trong khoa học vật liệu, chế tạo nano, thiết bị thông minh và đổi mới giáo dục. Sẵn sàng hợp tác đề tài, thỉnh giảng và đồng tác giả.">Actively seeking international research collaborations in materials science, nanofabrication, smart devices, and educational innovation.</p>
+      </div>
+      <div class="about-card">
+        <h4>📊 <span data-en="At a Glance" data-vi="Tóm lược">At a Glance</span></h4>
+        <p         data-en="• 2 PhDs (Electrical Eng. & Nanoscience)<br>• 6+ SCI journal papers<br>• 4 patents (Korea)<br>• 2 book chapters (Springer)<br>• 12+ conference papers<br>• 10+ research projects participated<br>• 3 projects as Principal Investigator (PI)" data-vi="• 2 bằng Tiến sĩ (Kỹ thuật Điện & Khoa học Nano)<br>• 6+ bài báo SCI<br>• 4 bằng sáng chế (Hàn Quốc)<br>• 2 chương sách (Springer)<br>• 12+ bài hội nghị<br>• 10+ đề tài đã tham gia<br>• 3 đề tài với vai trò Chủ nhiệm (PI)">• 2 PhDs (Electrical Eng. & Nanoscience)<br>• 6+ SCI journal papers<br>• 4 patents (Korea)<br>• 2 book chapters (Springer)<br>• 12+ conference papers<br>• 10+ research projects participated<br>• 3 projects as Principal Investigator (PI)</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="education">
+  <div class="section-inner">
+    <div class="sec-title" data-en="Education" data-vi="Học vấn">Education</div>
+    <div class="divider"></div>
+    <div class="timeline">
+      <div class="tl-item"><div class="tl-dot"></div>
+        <div class="tl-year">2016 – 2021</div>
+        <div class="tl-title" data-en="Ph.D. – Nano & IT Technology (Nanoscience)" data-vi="Tiến sĩ – Công nghệ Nano & IT (Khoa học Nano)">Ph.D. – Nano & IT Technology (Nanoscience)</div>
+        <div class="tl-place">Korea Institute of Science and Technology (KIST/UST), Seoul, Korea</div>
+      </div>
+      <div class="tl-item"><div class="tl-dot"></div>
+        <div class="tl-year">2009 – 2014</div>
+        <div class="tl-title" data-en="Ph.D. – Electronic & Electrical Engineering" data-vi="Tiến sĩ – Kỹ thuật Điện – Điện tử">Ph.D. – Electronic & Electrical Engineering</div>
+        <div class="tl-place">Dongguk University, Seoul, Korea</div>
+      </div>
+      <div class="tl-item"><div class="tl-dot"></div>
+        <div class="tl-year">2006 – 2008</div>
+        <div class="tl-title" data-en="M.E. – Electrical Engineering" data-vi="Thạc sĩ – Kỹ thuật Điện">M.E. – Electrical Engineering</div>
+        <div class="tl-place" data-en="Hanoi University of Science and Technology, Vietnam" data-vi="Đại học Bách Khoa Hà Nội, Việt Nam">Hanoi University of Science and Technology, Vietnam</div>
+      </div>
+      <div class="tl-item"><div class="tl-dot"></div>
+        <div class="tl-year">2001 – 2006</div>
+        <div class="tl-title" data-en="B.E. – Electrical Engineering" data-vi="Kỹ sư – Kỹ thuật Điện">B.E. – Electrical Engineering</div>
+        <div class="tl-place" data-en="Hanoi University of Science and Technology, Vietnam" data-vi="Đại học Bách Khoa Hà Nội, Việt Nam">Hanoi University of Science and Technology, Vietnam</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="research">
+  <div class="section-inner">
+    <div class="sec-title" data-en="Research Experience" data-vi="Kinh nghiệm nghiên cứu">Research Experience</div>
+    <div class="divider"></div>
+    <div class="research-grid">
+      <div class="res-card">
+        <div class="res-org">VKIST – Vietnam, 2021 ~ present</div>
+        <div class="res-title" data-en="Autonomous Mobile Robot" data-vi="Robot di động tự hành">Autonomous Mobile Robot</div>
+        <div class="res-desc" data-en="Mid-tier researcher leading the autonomous mobile robot project at the Vietnam-Korea Institute of Science and Technology, Hoa Lac Hi-Tech Park, Hanoi." data-vi="Nghiên cứu viên bậc trung dẫn dắt dự án robot di động tự hành tại Viện VKIST, Khu CNC Hòa Lạc, Hà Nội.">Mid-tier researcher leading the autonomous mobile robot project at VKIST, Hoa Lac Hi-Tech Park, Hanoi.</div>
+      </div>
+      <div class="res-card">
+        <div class="res-org">KETI – Korea, 2018–2020</div>
+        <div class="res-title" data-en="Wearable Projection & Smart Fitness Devices" data-vi="Thiết bị chiếu đeo được & Đồ thể thao thông minh">Wearable Projection & Smart Fitness Devices</div>
+        <div class="res-desc" data-en="Developed context-adaptive wearable projection devices with 2D MEMS HD optical engines for museum interaction; and i-fitness wear with textile-based sensors for posture correction (K2 company)." data-vi="Phát triển thiết bị chiếu đeo được thích ứng ngữ cảnh với động cơ quang học HD MEMS 2D ứng dụng trong bảo tàng; trang phục fitness tích hợp cảm biến dệt cho K2.">Developed context-adaptive wearable projection devices with 2D MEMS HD optical engines for museum interaction; and i-fitness wear with textile-based sensors for posture correction (K2).</div>
+        <span class="res-badge">2 papers</span><span class="res-badge">3 patents</span>
+      </div>
+      <div class="res-card">
+        <div class="res-org">KIST – Korea, 2016–2021</div>
+        <div class="res-title" data-en="Chemical Sensors & Nanomaterials for Environment" data-vi="Cảm biến hóa học & Vật liệu nano cho môi trường">Chemical Sensors & Nanomaterials for Environment</div>
+        <div class="res-desc" data-en="Developed sulfide chemical detection sensors and oil-scoop nets using nanomaterials for hazardous substance cleanup in oil spills." data-vi="Phát triển cảm biến hóa học phát hiện sulfide và lưới vớt dầu bằng vật liệu nano để xử lý tràn dầu.">Developed sulfide chemical detection sensors and oil-scoop nets using nanomaterials for hazardous substance cleanup in oil spills.</div>
+        <span class="res-badge">4 papers</span><span class="res-badge">1 patent</span><span class="res-badge">1 book chapter</span>
+      </div>
+      <div class="res-card">
+        <div class="res-org">Gachon University – Korea, 2015</div>
+        <div class="res-title" data-en="Graphene-based Biosensors" data-vi="Cảm biến sinh học dựa trên Graphene">Graphene-based Biosensors</div>
+        <div class="res-desc" data-en="Post-doctoral research on graphene synthesis via LPCVD, doping optimization and graphene-based electronic biosensor devices." data-vi="Nghiên cứu sau tiến sĩ về tổng hợp graphene bằng LPCVD, tối ưu hóa pha tạp và thiết bị cảm biến sinh học điện tử trên nền graphene.">Post-doctoral research on graphene synthesis via LPCVD, doping optimization and graphene-based electronic biosensor devices.</div>
+      </div>
+      <div class="res-card">
+        <div class="res-org">Dongguk University – Korea, 2012–2014</div>
+        <div class="res-title" data-en="Plasma Chemistry & Intelligent LED Sensing" data-vi="Mô hình hóa hóa học plasma & Đèn LED cảm biến thông minh">Plasma Chemistry & Intelligent LED Sensing</div>
+        <div class="res-desc" data-en="Simulated electron collision cross-sections with molecules for plasma chemistry modeling; developed intelligent LED sensor lights with RF human body sensing." data-vi="Mô phỏng tiết diện va chạm electron với phân tử cho mô hình hóa plasma; phát triển đèn LED cảm biến thông minh với cảm biến cơ thể người RF.">Simulated electron collision cross-sections for plasma chemistry modeling; developed intelligent LED sensor lights with RF human body sensing.</div>
+        <span class="res-badge">2 papers</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-inner">
+    <div class="sec-title" data-en="Research Projects" data-vi="Dự án nghiên cứu">Research Projects</div>
+    <div class="sec-sub" data-en="Principal Investigator (PI) and participating projects" data-vi="Dự án chủ nhiệm (PI) và tham gia thực hiện">Principal Investigator (PI) and participating projects</div>
+    <div class="divider"></div>
+
+    <div style="margin-bottom:1rem;display:flex;gap:.8rem;flex-wrap:wrap;align-items:center">
+      <span style="font-size:.85rem;font-weight:700;color:var(--navy)" data-en="Filter:" data-vi="Lọc:">Filter:</span>
+      <button class="pf-btn active" onclick="filterProj('all',this)" data-en="All" data-vi="Tất cả">All</button>
+      <button class="pf-btn" onclick="filterProj('pi',this)" data-en="PI Projects" data-vi="Chủ nhiệm (PI)">PI Projects</button>
+      <button class="pf-btn" onclick="filterProj('member',this)" data-en="Participating" data-vi="Tham gia">Participating</button>
+    </div>
+
+    <div class="research-grid" id="projGrid">
+
+      <!-- PI -->
+      <div class="res-card" data-proj="pi">
+        <div class="res-org" style="color:var(--gold)">🔑 PI · VKIST, 2022–2023</div>
+        <div class="res-title" data-en="AEM Membrane Synthesis for Fuel Cell" data-vi="Tổng hợp màng AEM cho pin nhiên liệu">AEM Membrane Synthesis for Fuel Cell</div>
+        <div class="res-desc" data-en="Principal Investigator. Synthesis and characterization of anion exchange membranes (AEM) for hydrogen fuel cell applications, in collaboration with KIST, Korea." data-vi="Chủ nhiệm đề tài. Tổng hợp và đặc trưng hóa màng trao đổi anion (AEM) ứng dụng cho pin nhiên liệu hydro, hợp tác với KIST, Hàn Quốc.">Principal Investigator. Synthesis and characterization of anion exchange membranes (AEM) for hydrogen fuel cell applications, in collaboration with KIST, Korea.</div>
+        <span class="res-badge" style="background:#fff8e1;border-color:var(--gold);color:#a07800">PI</span><span class="res-badge">Completed</span>
+      </div>
+
+      <div class="res-card" data-proj="pi">
+        <div class="res-org" style="color:var(--gold)">🔑 PI · Dongguk Univ., 2013–2014</div>
+        <div class="res-title" data-en="Intelligent LED Sensor Light with RF Human Body Sensing" data-vi="Đèn LED cảm biến thông minh với cảm biến cơ thể người RF">Intelligent LED Sensor Light with RF Human Body Sensing</div>
+        <div class="res-desc" data-en="Principal Investigator. Designed and developed an intelligent LED lighting system using radio-frequency sensing to detect human body presence and adapt lighting accordingly." data-vi="Chủ nhiệm đề tài. Thiết kế và phát triển hệ thống đèn LED thông minh sử dụng cảm biến tần số vô tuyến để phát hiện sự hiện diện của người và điều chỉnh chiếu sáng phù hợp.">Principal Investigator. Designed and developed an intelligent LED lighting system using radio-frequency sensing to detect human body presence and adapt lighting accordingly.</div>
+        <span class="res-badge" style="background:#fff8e1;border-color:var(--gold);color:#a07800">PI</span><span class="res-badge">Completed</span>
+      </div>
+
+      <div class="res-card" data-proj="pi">
+        <div class="res-org" style="color:var(--gold)">🔑 PI · Dongguk Univ., 2012–2013</div>
+        <div class="res-title" data-en="Plasma Chemistry Model" data-vi="Mô hình hóa hóa học plasma">Plasma Chemistry Model</div>
+        <div class="res-desc" data-en="Principal Investigator. Built electron collision cross-section databases and computational models for plasma discharge simulation in various molecular gases (H₂, C₄F₆)." data-vi="Chủ nhiệm đề tài. Xây dựng cơ sở dữ liệu tiết diện va chạm electron và mô hình tính toán cho mô phỏng phóng điện plasma trong các khí phân tử khác nhau (H₂, C₄F₆).">Principal Investigator. Built electron collision cross-section databases and computational models for plasma discharge simulation in various molecular gases (H₂, C₄F₆).</div>
+        <span class="res-badge" style="background:#fff8e1;border-color:var(--gold);color:#a07800">PI</span><span class="res-badge">Completed</span>
+      </div>
+
+      <!-- MEMBER -->
+      <div class="res-card" data-proj="member">
+        <div class="res-org">👥 Member · VKIST, 2021~present</div>
+        <div class="res-title" data-en="Autonomous Mobile Robot" data-vi="Robot di động tự hành">Autonomous Mobile Robot</div>
+        <div class="res-desc" data-en="Mid-tier researcher in the autonomous mobile robot project at VKIST, Hoa Lac Hi-Tech Park, Hanoi." data-vi="Nghiên cứu viên bậc trung trong dự án robot di động tự hành tại VKIST, Khu CNC Hòa Lạc, Hà Nội.">Mid-tier researcher in the autonomous mobile robot project at VKIST, Hoa Lac Hi-Tech Park, Hanoi.</div>
+        <span class="res-badge">Ongoing</span>
+      </div>
+
+      <div class="res-card" data-proj="member">
+        <div class="res-org">👥 Member · KIST, 2021</div>
+        <div class="res-title" data-en="Electro-Super Cellulose Development" data-vi="Phát triển Cellulose điện hóa siêu cấp">Electro-Super Cellulose Development</div>
+        <div class="res-desc" data-en="Research on synthesis and electrochemical characterization of high-performance cellulose-based materials for advanced applications." data-vi="Nghiên cứu tổng hợp và đặc trưng điện hóa vật liệu cellulose hiệu năng cao cho các ứng dụng tiên tiến.">Research on synthesis and electrochemical characterization of high-performance cellulose-based materials for advanced applications.</div>
+        <span class="res-badge">Completed</span>
+      </div>
+
+      <div class="res-card" data-proj="member">
+        <div class="res-org">👥 Member · KETI, 2017–2020</div>
+        <div class="res-title" data-en="Context-Adaptive Wearable Projection Device" data-vi="Thiết bị chiếu đeo được thích ứng ngữ cảnh">Context-Adaptive Wearable Projection Device</div>
+        <div class="res-desc" data-en="Development of 2D MEMS HD optical engine-based wearable projector with spatial touchless interaction, applied in museum environments." data-vi="Phát triển thiết bị chiếu đeo được với động cơ quang học HD MEMS 2D và tương tác không chạm, ứng dụng trong môi trường bảo tàng.">Development of 2D MEMS HD optical engine-based wearable projector with spatial touchless interaction, applied in museum environments.</div>
+        <span class="res-badge">Completed</span><span class="res-badge">Ministry-level</span>
+      </div>
+
+      <div class="res-card" data-proj="member">
+        <div class="res-org">👥 Member · KETI, 2017–2020</div>
+        <div class="res-title" data-en="i-Fitness Wear with Textile-based Sensors (K2)" data-vi="Trang phục fitness thông minh tích hợp cảm biến dệt (K2)">i-Fitness Wear with Textile-based Sensors (K2)</div>
+        <div class="res-desc" data-en="Development of smart compression sportswear integrated with textile sensors for real-time posture correction and athletic performance monitoring, deployed for K2 company." data-vi="Phát triển trang phục thể thao nén thông minh tích hợp cảm biến dệt để chỉnh tư thế theo thời gian thực và theo dõi hiệu suất vận động, triển khai cho công ty K2.">Development of smart compression sportswear integrated with textile sensors for real-time posture correction and athletic performance monitoring, deployed for K2 company.</div>
+        <span class="res-badge">Completed</span><span class="res-badge">Ministry-level</span>
+      </div>
+
+      <div class="res-card" data-proj="member">
+        <div class="res-org">👥 Member · KIST, 2016–2018</div>
+        <div class="res-title" data-en="Oil Scoop Net Using Nanomaterials for Oil Spill Cleanup" data-vi="Lưới vớt dầu bằng vật liệu nano xử lý tràn dầu">Oil Scoop Net Using Nanomaterials for Oil Spill Cleanup</div>
+        <div class="res-desc" data-en="Developed oil-scoop nets using nanomaterials to capture hazardous and noxious substances in marine oil spill environments." data-vi="Phát triển lưới vớt dầu bằng vật liệu nano để thu gom các chất độc hại trong môi trường tràn dầu biển.">Developed oil-scoop nets using nanomaterials to capture hazardous and noxious substances in marine oil spill environments.</div>
+        <span class="res-badge">Completed</span><span class="res-badge">Ministry-level</span>
+      </div>
+
+      <div class="res-card" data-proj="member">
+        <div class="res-org">👥 Member · KIST, 2016–2018</div>
+        <div class="res-title" data-en="Chemical Detection Sensor (Sulfide)" data-vi="Cảm biến phát hiện hóa chất (Sulfide)">Chemical Detection Sensor (Sulfide)</div>
+        <div class="res-desc" data-en="Research and fabrication of chemi-resistive sensors for highly sensitive H₂S gas detection using graphene decorated with Ag nanoparticles." data-vi="Nghiên cứu và chế tạo cảm biến điện trở hóa học phát hiện H₂S độ nhạy cao sử dụng graphene phủ hạt nano Ag.">Research and fabrication of chemi-resistive sensors for highly sensitive H₂S gas detection using graphene decorated with Ag nanoparticles.</div>
+        <span class="res-badge">Completed</span><span class="res-badge">1 patent</span>
+      </div>
+
+      <div class="res-card" data-proj="member">
+        <div class="res-org">👥 Member · Gachon Univ., 2015</div>
+        <div class="res-title" data-en="Graphene-based Biosensors (LPCVD)" data-vi="Cảm biến sinh học dựa trên Graphene (LPCVD)">Graphene-based Biosensors (LPCVD)</div>
+        <div class="res-desc" data-en="Post-doctoral project on graphene synthesis via LPCVD and doping optimization for electronic biosensor applications." data-vi="Dự án sau tiến sĩ về tổng hợp graphene bằng LPCVD và tối ưu pha tạp cho cảm biến sinh học điện tử.">Post-doctoral project on graphene synthesis via LPCVD and doping optimization for electronic biosensor applications.</div>
+        <span class="res-badge">Completed</span>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- PUBLICATIONS -->
+<section id="publications">
+  <div class="section-inner">
+    <div class="sec-title" data-en="Publications" data-vi="Công bố khoa học">Publications</div>
+    <div class="sec-sub" data-en="Journal papers · Book chapters · Patents · Conference papers" data-vi="Bài báo khoa học · Chương sách · Bằng sáng chế · Hội nghị">Journal papers · Book chapters · Patents · Conference papers</div>
+    <div class="divider"></div>
+    <div class="pub-filter">
+      <button class="pf-btn active" onclick="filterPub('all',this)" data-en="All" data-vi="Tất cả">All</button>
+      <button class="pf-btn" onclick="filterPub('journal',this)" data-en="Journals" data-vi="Bài báo">Journals</button>
+      <button class="pf-btn" onclick="filterPub('book',this)" data-en="Books / Chapters" data-vi="Sách / Chương">Books / Chapters</button>
+      <button class="pf-btn" onclick="filterPub('patent',this)" data-en="Patents" data-vi="Bằng sáng chế">Patents</button>
+      <button class="pf-btn" onclick="filterPub('conference',this)" data-en="Conferences" data-vi="Hội nghị">Conferences</button>
+    </div>
+    <ul class="pub-list">
+      <!-- JOURNALS -->
+      <li data-cat="journal">
+        <span class="pub-year">in prep.</span><div class="pub-type">Journal – SCI</div>
+        <b>Lan Thi Phan</b>, Myoung-Woon Moon. "Nature-borne 3D Printing plastic for sustainability." <i>Manuscript in finalization.</i>
+      </li>
+      <li data-cat="journal">
+        <span class="pub-year">2022</span><div class="pub-type">Journal – SCI (IF 6.4)</div>
+        <b>Lan Thi Phan</b>, Myoung-Woon Moon. "Slanted nanostructures capped with SiO₂ nanospheres for asymmetric hydrophilicity and rapid uni-directional water spreading." <i>Applied Surface Science.</i>
+      </li>
+      <li data-cat="journal">
+        <span class="pub-year">2018</span><div class="pub-type">Journal – SCI (IF 7.84)</div>
+        Oleksandr Ovsianytskyi, Yun-Sik Nam, <b>Lan Thi Phan</b>, Myoung-Woon Moon, Kang Bong Lee. "Highly sensitive chemi-resistive H₂S gas sensor based on graphene decorated with Ag nanoparticles and charged impurities." <i>Sensors and Actuators B: Chemical</i>, B 257, 278–285.
+      </li>
+      <li data-cat="journal">
+        <span class="pub-year">2017</span><div class="pub-type">Journal – SCIE/Q1 (IF 3.64)</div>
+        <b>Lan Thi Phan</b>, Sun Mi Yoon, Myoung-Woon Moon. "Plasma-based nanostructuring of polymers: A review." <i>Polymers</i>, Vol. 9, Issue 9, 417.1–417.24.
+      </li>
+      <li data-cat="journal">
+        <span class="pub-year">2014</span><div class="pub-type">Journal – SCI (IF 1.3)</div>
+        <b>P. T. Lan</b>, B. H. Jeon. "Determination of the electron collision cross-section set for the C₄F₆ molecule by using an electron swarm study." Vol. 64, No. 9, pp. 1320–1326. <i>Journal of the Korean Physical Society.</i>
+      </li>
+      <li data-cat="journal">
+        <span class="pub-year">2012</span><div class="pub-type">Journal – SCI (IF 2.8)</div>
+        <b>P. T. Lan</b>, B. H. Jeon. "Determination of Electron Collision Cross-Sections for the H₂ Molecule for Plasma Discharge Simulation." <i>J. Phys. Soc. Jpn.</i> 81, pp. 104501.1–104501.7.
+      </li>
+      <li data-cat="journal">
+        <span class="pub-year">2007</span><div class="pub-type">Journal – National</div>
+        N. Q. Nhu, <b>P. T. Lan</b>. "Increasing the speed of calculation for power grid in stable mode by fast decoupled power flow method." <i>Science and Technologies Journal – Thai Nguyen University</i>, vol. 4, no. 44, pp. 115–120.
+      </li>
+      <!-- BOOKS -->
+      <li data-cat="book">
+        <span class="pub-year">2021</span><div class="pub-type">Book Chapter – Springer</div>
+        <b>Phan Thi Lan</b>, CH Lee, MW Moon. "Plasma surface modification of polymers for biomedical uses." In: <i>Plasma Modification of Polyolefins, Synthesis, Characterization and Applications.</i> Springer International Publishing. ISBN 978-3-030-52264-3, Chapter 16.
+      </li>
+      <li data-cat="book">
+        <span class="pub-year">2020</span><div class="pub-type">Book Chapter – Springer LNEE</div>
+        <b>Phan Thi Lan</b>, Chai-Jong Song. "Grid Localization Method for Spatial Touchless Interaction Applied in Wearable Devices." In: <i>Advances in Communication, Devices and Networking.</i> Springer Singapore, LNEE. ISBN 978-981-15-4932-8, Chapter 35.
+      </li>
+      <!-- PATENTS -->
+      <li data-cat="patent">
+        <span class="pub-year">2017</span><div class="pub-type">Patent – Korea</div>
+        Chemical detection sensor, including sulfide detection device and fabrication method. <b>Patent No. 제10-1898584.</b> Korea.
+      </li>
+      <li data-cat="patent">
+        <span class="pub-year">2018</span><div class="pub-type">Patent – Korea (30% contribution)</div>
+        Object position detection device, record transmission, object position detection method and wearable device. <b>Patent No. 제10-2018-0143274.</b> Korea.
+      </li>
+      <li data-cat="patent">
+        <span class="pub-year">2018</span><div class="pub-type">Patent – Korea</div>
+        Motion analysis method for fitness posture correction. <b>Patent No. 제10-2018-0143605.</b> Korea.
+      </li>
+      <li data-cat="patent">
+        <span class="pub-year">2019</span><div class="pub-type">Patent – Korea (≥30% contribution)</div>
+        Electronic devices and gesture estimation method. <b>Patent No. 제10-2019-0155077.</b> Korea.
+      </li>
+      <!-- CONFERENCES -->
+      <li data-cat="conference">
+        <span class="pub-year">2021</span><div class="pub-type">Conference – Poster/Oral</div>
+        <b>Lan Thi Phan</b>, MW Moon. "Controlling the Directional Motion of Water Droplet on Polymer by Titled Nanopillar Fabrication by rf PECVD." <i>BIEN, Korea, August 2021.</i>
+      </li>
+      <li data-cat="conference">
+        <span class="pub-year">2019</span><div class="pub-type">Conference – Springer LNEE</div>
+        <b>Lan Thi Phan</b>, Chai-Jong Song. "Grid Localization Method for Spatial Touchless Interaction Applied in Wearable Devices." <i>ICCDN 2019, India, Dec 2019.</i>
+      </li>
+      <li data-cat="conference">
+        <span class="pub-year">2019</span><div class="pub-type">Conference Proceedings</div>
+        Chai-Jong Song, <b>Lan Thi Phan</b>. "Development of ToF Sensor Array and Touchless Interaction for Wearable Projector." <i>MITA2019.</i> ISSN 1975-4736.
+      </li>
+      <li data-cat="conference">
+        <span class="pub-year">2018</span><div class="pub-type">Conference – IEIE</div>
+        <b>Lan Thi Phan</b>, Chai-Jong Song. "Position estimation based on grid location method for ToF sensor." <i>Institute of Electronics and Information Engineers, Summer Conference, Jeju, Jun 2018.</i> Vol 41 No. 01, pp. 1077–1080.
+      </li>
+      <li data-cat="conference">
+        <span class="pub-year">2018</span><div class="pub-type">Conference – IICCC2018</div>
+        Chai-Jong Song, <b>Lan Thi Phan</b>. "Implementation of Personalized Exercise Coaching Service Platform based on Smart Compression Gear Integrated with Wearable Textile Devices." <i>IICCC2018, Ho Chi Minh, Jul 2018.</i>
+      </li>
+      <li data-cat="conference">
+        <span class="pub-year">2017</span><div class="pub-type">Conference – GEC (USA)</div>
+        <b>P. T. Lan</b>, MW Moon. "Controlling the Directional Motion of Water Droplet on Polymer by Titled Nanopillar Fabrication by rf PECVD." <i>70th Annual Gaseous Electronics Conference, Pittsburgh, Pennsylvania, USA, Nov 2017.</i> Vol 62, No. 10, NW1.00085.
+      </li>
+      <li data-cat="conference">
+        <span class="pub-year">2017</span><div class="pub-type">Workshop – UCL, UK</div>
+        <b>P. T. Lan</b>, MW Moon. "HPEM and database for plasma-polymer interaction." <i>Workshop: From Chemistry Data to Plasma Design, University College London, UK, Sept 2017.</i>
+      </li>
+      <li data-cat="conference">
+        <span class="pub-year">2017</span><div class="pub-type">Conference – BIEN (Korea)</div>
+        <b>P. T. Lan</b>, MW Moon. "Nature-inspired tilted nanopillar fabricated with glancing angle plasma-etching." O-YS-05, <i>BIEN 2017 & YWS Camp, Seoul Plaza, Seoul, Aug–Sep 2017.</i>
+      </li>
+      <li data-cat="conference">
+        <span class="pub-year">2015</span><div class="pub-type">Workshop – KWSE/APNN (Korea)</div>
+        <b>P. T. Lan</b>, P. Q. The. "Synthesizing Graphene by CVD method and Doping by PIL." <i>2015 KWSE/APNN International YWS Workshop, Daejeon, Oct 2015.</i> pp. 85.
+      </li>
+      <li data-cat="conference">
+        <span class="pub-year">2011</span><div class="pub-type">Conference – KIEE</div>
+        J. D. Yong, <b>P. T. Lan</b>, B. H. Jeon. "Electron collision cross sections set for H₂ by electron transport coefficients in H₂-Ar mixtures." <i>42nd KIEE Summer Conference, PyongChang, Korea, 2011.</i>
+      </li>
+      <li data-cat="conference">
+        <span class="pub-year">2010</span><div class="pub-type">Conference – KIEE</div>
+        <b>P. T. Lan</b>, E. J. Park, B. H. Jeon. "Initial Electron Collision Cross Sections Set of H₂ Molecular Gas for Plasma Discharge Simulation." <i>41st KIEE Summer Conference, Busan, Korea, 2010.</i> pp. 1487–1488.
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- AWARDS -->
+<section id="awards">
+  <div class="section-inner">
+    <div class="sec-title" data-en="Awards & Recognition" data-vi="Giải thưởng & Ghi nhận">Awards & Recognition</div>
+    <div class="divider"></div>
+    <div class="awards-grid">
+      <div class="award-card">
+        <div class="award-icon">🏅</div>
+        <div class="award-title" data-en="Permanent Special Membership – SSP/KWSE" data-vi="Thành viên đặc biệt vĩnh viễn – SSP/KWSE">Permanent Special Membership – SSP/KWSE</div>
+        <div class="award-body" data-en="Awarded permanent special membership of the Smart Sister Program (SSP) by the Korean Women Scientists and Engineers Association (KWSE) in recognition of outstanding contributions to science, mentorship, and leadership." data-vi="Được trao tư cách thành viên đặc biệt vĩnh viễn của Chương trình Smart Sister (SSP) – Hội Nữ Khoa học và Kỹ sư Hàn Quốc (KWSE), ghi nhận đóng góp xuất sắc cho khoa học, cố vấn và lãnh đạo.">Awarded permanent special membership of the Smart Sister Program (SSP) by the Korean Women Scientists and Engineers Association (KWSE) in recognition of outstanding contributions to science, mentorship, and leadership.</div>
+        <div class="award-year">2019</div>
+      </div>
+      <div class="award-card">
+        <div class="award-icon">🎓</div>
+        <div class="award-title" data-en="Study & Research Scholarship – Dongguk University" data-vi="Học bổng Nghiên cứu – Đại học Dongguk">Study & Research Scholarship – Dongguk University</div>
+        <div class="award-body" data-en="Recipient of the Study and Research at Dongguk (SRD) Scholarship, supporting doctoral research in Electronic and Electrical Engineering at Dongguk University, Seoul, Korea." data-vi="Nhận học bổng Nghiên cứu và Học tập tại Dongguk (SRD) hỗ trợ nghiên cứu sinh tiến sĩ chuyên ngành Kỹ thuật Điện – Điện tử tại Đại học Dongguk, Seoul, Hàn Quốc.">Recipient of the Study and Research at Dongguk (SRD) Scholarship, supporting doctoral research in Electronic and Electrical Engineering at Dongguk University, Seoul, Korea.</div>
+        <div class="award-year">2009 – 2012</div>
+      </div>
+      <div class="award-card">
+        <div class="award-icon">🥉</div>
+        <div class="award-title" data-en="Third Prize – Provincial Physics Olympiad" data-vi="Giải Ba – Học sinh giỏi Vật lý cấp Tỉnh">Third Prize – Provincial Physics Olympiad</div>
+        <div class="award-body" data-en="Awarded Third Prize in the Provincial Excellent Pupil Competition in Physics at grade 12, recognizing exceptional achievement in physics among secondary school students." data-vi="Đạt giải Ba kỳ thi Học sinh giỏi Vật lý cấp Tỉnh lớp 12, ghi nhận thành tích xuất sắc trong môn Vật lý cấp trung học phổ thông.">Awarded Third Prize in the Provincial Excellent Pupil Competition in Physics at grade 12.</div>
+        <div class="award-year">High School</div>
+      </div>
+      <div class="award-card">
+        <div class="award-icon">🏆</div>
+        <div class="award-title" data-en="First Prize – Seoul National Student Forum (SISF)" data-vi="Giải Nhất – Diễn đàn Sinh viên Quốc gia Seoul (SISF)">First Prize – Seoul National Student Forum</div>
+        <div class="award-body" data-en="Awarded First Prize at the Seoul National Student Forum (SISF) 2011, an interdisciplinary competition recognizing excellence in research presentation and academic leadership among international students in Seoul." data-vi="Đạt giải Nhất tại Diễn đàn Sinh viên Quốc gia Seoul (SISF) 2011, cuộc thi liên ngành ghi nhận sự xuất sắc trong trình bày nghiên cứu và lãnh đạo học thuật trong cộng đồng sinh viên quốc tế tại Seoul.">Awarded First Prize at the Seoul National Student Forum (SISF) 2011, recognizing excellence in research and academic leadership among international students in Seoul.</div>
+        <div class="award-year">2011</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="section-inner">
+    <div class="sec-title" data-en="Skills & Languages" data-vi="Kỹ năng & Ngôn ngữ">Skills & Languages</div>
+    <div class="divider"></div>
+    <div class="skills-wrap">
+      <div class="skill-group">
+        <h4>🌐 <span data-en="Languages" data-vi="Ngôn ngữ">Languages</span></h4>
+        <span class="skill-tag">Vietnamese (Native)</span>
+        <span class="skill-tag">English – TOEIC 800</span>
+        <span class="skill-tag">Korean – TOPIK 4/6</span>
+      </div>
+      <div class="skill-group">
+        <h4>💻 <span data-en="Technical Tools" data-vi="Công cụ kỹ thuật">Technical Tools</span></h4>
+        <span class="skill-tag">Python</span><span class="skill-tag">MATLAB</span><span class="skill-tag">C Programming</span><span class="skill-tag">AutoCAD</span><span class="skill-tag">OriginLab</span><span class="skill-tag">Delphi</span><span class="skill-tag">MS Office</span>
+      </div>
+      <div class="skill-group">
+        <h4>🔧 <span data-en="Research Techniques" data-vi="Kỹ thuật nghiên cứu">Research Techniques</span></h4>
+        <span class="skill-tag">LPCVD / PECVD</span><span class="skill-tag">Plasma Etching</span><span class="skill-tag">Sensor Fabrication</span><span class="skill-tag">Algorithm Design</span><span class="skill-tag">ToF Sensing</span><span class="skill-tag">Data Analysis</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="section-inner">
+    <div class="sec-title" data-en="Get in Touch" data-vi="Liên hệ">Get in Touch</div>
+    <div class="sec-sub" data-en="Open to research collaboration, visiting roles, and academic partnerships." data-vi="Sẵn sàng hợp tác nghiên cứu, thỉnh giảng và các quan hệ đối tác học thuật.">Open to research collaboration, visiting roles, and academic partnerships.</div>
+    <div class="divider"></div>
+    <div class="contact-grid">
+      <div class="contact-item"><div class="icon">📧</div><p data-en="Email" data-vi="Email">Email</p><a href="mailto:orchidna@gmail.com">orchidna@gmail.com</a></div>
+      <div class="contact-item"><div class="icon">📍</div><p data-en="Location" data-vi="Địa chỉ">Location</p><a>Hanoi, Vietnam</a></div>
+      <div class="contact-item"><div class="icon">🏛️</div><p data-en="Institution" data-vi="Cơ quan">Institution</p><a>VKIST / Plasma Research Institute</a></div>
+      <div class="contact-item"><div class="icon">📱</div><p data-en="Phone" data-vi="Điện thoại">Phone</p><a href="tel:+84334051382">+84 334 051 382</a></div>
+    </div>
+  </div>
+</section>
+
+<footer>© 2025 Dr. Phan Thị Lan · All rights reserved</footer>
+
+<script>
+let lang='en';
+function toggleLang(){
+  lang=lang==='en'?'vi':'en';
+  document.querySelector('.lang-btn').textContent=lang==='en'?'🌐 VI':'🌐 EN';
+  document.querySelectorAll('[data-en]').forEach(el=>{
+    if(el.dataset[lang]) el.innerHTML=el.dataset[lang];
+  });
+}
+function filterProj(cat,btn){
+  document.querySelectorAll('#projGrid .res-card').forEach(c=>{
+    c.style.display=(cat==='all'||c.dataset.proj===cat)?'':'none';
+  });
+  btn.closest('div').querySelectorAll('.pf-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+}
+function filterPub(cat,btn){
+  document.querySelectorAll('.pf-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.pub-list li').forEach(li=>{
+    li.classList.toggle('hidden', cat!=='all' && li.dataset.cat!==cat);
+  });
+}
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click',e=>{
+    e.preventDefault();
+    const t=document.querySelector(a.getAttribute('href'));
+    if(t) t.scrollIntoView({behavior:'smooth'});
+  });
+});
+</script>
+</body>
+</html>
